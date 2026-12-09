@@ -105,5 +105,6 @@ copy that version's `model.joblib` to the serving path and restart.
 | `CHURNGUARD_PROTECT_OPS` | `1` also requires the key on `/metrics`, `/metrics/prometheus`, `/stats` (fails closed if no key is set). |
 | `CHURNGUARD_TRUST_PROXY` | `1` keys rate limits on `X-Forwarded-For` (set only behind a proxy you control, e.g. Render). |
 | `CHURNGUARD_CONFIG` | Path to an alternative config file (the test suite uses this). |
-| `CHURNGUARD_TRACKING` | `0` disables MLflow logging. |
+| `CHURNGUARD_TRACKING` | `0` disables MLflow logging. Otherwise runs go to `./mlflow.db` (SQLite; artifacts under `./mlruns/`), browsable with `mlflow ui --backend-store-uri sqlite:///mlflow.db`; `make clean` removes both. A tracking failure logs a warning and never stops training. |
+| `MLFLOW_TRACKING_URI` | Send MLflow runs to another store/server instead of `./mlflow.db`. |
 | `LOG_LEVEL` | Log verbosity (default `INFO`). |

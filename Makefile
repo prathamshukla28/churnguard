@@ -77,6 +77,6 @@ docker-run:  ## Run the API in Docker on port 8000
 	docker run --rm -p 8000:8000 churnguard:latest
 
 clean:  ## Remove generated artifacts (keeps downloaded data and committed reports)
-	rm -rf models/*.joblib .pytest_cache .mypy_cache mlruns **/__pycache__
+	rm -rf models/*.joblib .pytest_cache .mypy_cache mlflow.db mlruns **/__pycache__
 
 all: data train evaluate regression check  ## Full pipeline (trains once) + all checks

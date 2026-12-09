@@ -20,8 +20,9 @@ split only. (Tuning and threshold selection share the training folds, so the
 out-of-fold cost curve is mildly optimistic; the test metrics are not.)
 
 MLflow logging is best-effort: if MLflow is installed the run (params, CV scores,
-chosen model) is logged to a local ``mlruns/`` directory; if not, training is
-unaffected.
+chosen model) is logged to MLflow's default local store (``mlflow.db``, SQLite, in
+the working directory; see :mod:`churnguard.tracking`). If MLflow is missing or
+logging fails, a warning is logged and training is unaffected.
 """
 
 from __future__ import annotations
